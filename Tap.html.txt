@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap 💥</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      user-select: none;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #00f5d4;
+      text-shadow: 0 0 10px #00f5d4, 0 0 20px #00f5d4;
+      margin-bottom: 20px;
+    }
+    .tap-btn {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 30% 30%, #00f5d4, #00bbf9);
+      box-shadow: 0 0 30px #00f5d4;
+      font-size: 1.6rem;
+      color: #0f0f0f;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+    .tap-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 10px #00f5d4;
+    }
+    .counter {
+      font-size: 2rem;
+      margin: 20px 0 10px 0;
+    }
+    .reset-btn {
+      background: #ff4d6d;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 25px;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff4d6d;
+      transition: transform 0.1s;
+      margin-bottom: 20px;
+    }
+    .reset-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 8px #ff4d6d;
+    }
+    .reasons {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .reasons h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #00f5d4;
+    }
+    .reasons ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tap 💥</h1>
+  <button class="tap-btn" id="tapButton">TAP</button>
+  <div class="counter">Taps: <span id="count">0</span></div>
+  <button class="reset-btn" id="resetButton">RESET</button>
+
+  <div class="reasons">
+    <h2>Why you should use this 👇</h2>
+    <ul>
+      <li>🕌 You can count your <b>tasbeeh</b></li>
+      <li>💆 Relieve stress by focusing on the tap</li>
+      <li>✨ Lightweight and distraction-free</li>
+      <li>⏱ Works offline, perfect for tablets</li>
+    </ul>
+  </div>
+
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+    const tapButton = document.getElementById("tapButton");
+    const resetButton = document.getElementById("resetButton");
+
+    // Load saved count from localStorage
+    if (localStorage.getItem("tapCount")) {
+      count = parseInt(localStorage.getItem("tapCount"));
+      countDisplay.textContent = count;
+    }
+
+    function saveCount() {
+      localStorage.setItem("tapCount", count);
+    }
+
+    tapButton.addEventListener("click", () => {
+      count++;
+      countDisplay.textContent = count;
+      saveCount();
+    });
+
+    resetButton.addEventListener("click", () => {
+      if(confirm("Reset tap count to 0?")) {
+        count = 0;
+        countDisplay.textContent = count;
+        saveCount();
+      }
+    });
+
+    // Optional: spacebar support
+    window.addEventListener("keydown", (e) => {
+      if(e.code === "Space") {
+        e.preventDefault();
+        count++;
+        countDisplay.textContent = count;
+        saveCount();
+      }
+      if(e.key.toLowerCase() === "r") {
+        if(confirm("Reset tap count to 0?")) {
+          count = 0;
+          countDisplay.textContent = count;
+          saveCount();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
